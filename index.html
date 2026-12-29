@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Theft Contacts</title>
+<style>
+* { box-sizing:border-box; }
+body {
+ margin:0;
+ background:#111;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header {
+ background:#191919;
+ padding:20px;
+ border-bottom:3px solid #8bc34a;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+h2 { margin:0; color:#8bc34a; font-size:20px; }
+.version { color:#8bc34a; font-weight:bold; }
+main { padding:15px; }
+.search { display:flex; gap:8px; margin-bottom:15px; }
+input {
+ width:100%;
+ padding:13px;
+ background:#292929;
+ color:white;
+ border:1px solid #555;
+ border-radius:4px;
+ font-size:15px;
+}
+button {
+ background:#8bc34a;
+ color:#111;
+ border:0;
+ padding:12px;
+ border-radius:4px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.search input { flex:1; min-width:0; }
+.contact {
+ background:#222;
+ padding:15px;
+ margin-bottom:10px;
+ border-left:4px solid #8bc34a;
+ border-radius:4px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.contact h3 { margin:0 0 6px; }
+.contact p { margin:0; color:#aaa; }
+.actions { display:flex; gap:5px; }
+.actions button { padding:9px; }
+.delete { background:#a33; color:white; }
+#form {
+ display:none;
+ background:#1d1d1d;
+ border:1px solid #8bc34a;
+ padding:15px;
+ margin-bottom:15px;
+ border-radius:5px;
+}
+#form input { margin-bottom:10px; }
+.empty { color:#888; text-align:center; padding:35px 10px; }
+footer {
+ position:fixed;
+ bottom:0;
+ width:100%;
+ background:#191919;
+ border-top:1px solid #444;
+ padding:13px;
+ text-align:center;
+ color:#8bc34a;
+ font-size:12px;
+}
+main { padding-bottom:75px; }
+</style>
+</head>
+<body>
+
+<header>
+<h2>GRAND THEFT CONTACTS</h2>
+<span class="version">V</span>
+</header>
+
+<main>
+<div class="search">
+<input id="search" placeholder="Search contacts..." oninput="render()">
+<button onclick="showForm()">+ ADD</button>
+</div>
+
+<div id="form">
+<h3 id="formTitle">NEW CONTACT</h3>
+<input id="name" placeholder="Contact name">
+<input id="phone" placeholder="Phone number" type="tel">
+<input id="note" placeholder="Description (optional)">
+<button onclick="saveContact()">SAVE CONTACT</button>
+<button onclick="hideForm()" style="background:#555;color:white">CANCEL</button>
+</div>
+
+<div id="contacts"></div>
+</main>
+
+<footer>LOS SANTOS • CONTACTS DATABASE</footer>
+
+<script>
+let contacts = JSON.parse(localStorage.getItem('gtc_contacts') || '[]');
+let editId = null;
+
+function save() {
+ localStorage.setItem('gtc_contacts', JSON.stringify(contacts));
+}
+
+function showForm(id=null) {
+ editId = id;
+ document.getElementById('form').style.display='block';
+ document.getElementById('formTitle').textContent=id===null?'NEW CONTACT':'EDIT CONTACT';
+ let c=contacts.find(x=>x.id===id);
+ document.getElementById('name').value=c?.name||'';
+ document.getElementById('phone').value=c?.phone||'';
+ document.getElementById('note').value=c?.note||'';
+}
+
+function hideForm() {
+ document.getElementById('form').style.display='none';
+ editId=null;
+}
+
+function saveContact() {
+ let name=document.getElementById('name').value.trim();
+ let phone=document.getElementById('phone').value.trim();
+ let note=document.getElementById('note').value.trim();
+ if(!name||!phone) return alert('Enter a name and phone number!');
+ if(editId!==null) {
+ let c=contacts.find(x=>x.id===editId);
+ c.name=name;c.phone=phone;c.note=note;
+ } else {
+ contacts.push({id:Date.now(),name,phone,note});
+ }
+ save();hideForm();render();
+}
+
+function deleteContact(id) {
+ if(confirm('Delete this contact?')) {
+ contacts=contacts.filter(c=>c.id!==id);
+ save();render();
+ }
+}
+
+function render() {
+ let q=document.getElementById('search').value.toLowerCase();
+ let list=contacts.filter(c=>
+ c.name.toLowerCase().includes(q)||c.phone.includes(q)
+ );
+ let area=document.getElementById('contacts');
+ if(!list.length) {
+ area.innerHTML='<div class="empty">NO CONTACTS FOUND</div>';
+ return;
+ }
+ area.innerHTML=list.map(c=>`
+ <div class="contact">
+ <div>
+ <h3>${escapeHTML(c.name)}</h3>
+ <p>${escapeHTML(c.phone)}</p>
+ <p>${escapeHTML(c.note||'')}</p>
+ </div>
+ <div class="actions">
+ <button onclick="showForm(${c.id})">EDIT</button>
+ <button class="delete" onclick="deleteContact(${c.id})">X</button>
+ </div>
+ </div>`).join('');
+}
+
+function escapeHTML(s) {
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+render();
+</script>
+</body>
+</html>
