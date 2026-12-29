@@ -3,321 +3,626 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151515">
-<title>Grand Theft Contacts V3</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#151b16">
+<title>Grand Theft Phone</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101010;color:white;
+ margin:0;background:#080b09;color:white;
  font-family:Arial,sans-serif;
 }
-header{
- background:#191919;padding:20px;
- border-bottom:3px solid #8bc34a;
+#phone{
+ min-height:100dvh;
+ max-width:520px;
+ margin:auto;
+ background:#151b16;
+ position:relative;
+ overflow:hidden;
 }
-.brand{color:#8bc34a;font-size:20px;font-weight:bold}
-.sub{color:#888;font-size:11px;margin-top:5px}
-.tabs{display:flex;background:#222;padding:9px;gap:5px}
+#status{
+ height:34px;background:#101510;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:0 16px;
+ font-size:12px;color:white;
+}
+header{
+ padding:15px;
+ background:#1c251d;
+ border-bottom:2px solid #8bc34a;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-weight:bold;color:#a6d66b;font-size:17px}
+#home{
+ min-height:calc(100dvh - 110px);
+ padding:20px;
+ background:linear-gradient(160deg,#293b2b,#101710 65%);
+}
+.wallpaper{
+ background-size:cover;
+ background-position:center;
+}
+#clock{
+ font-size:42px;font-weight:200;
+ margin-top:20px;
+}
+#date{color:#c4d2c0;margin:5px 0 35px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:26px 12px;
+}
+.app{
+ background:none;color:white;border:0;
+ text-align:center;padding:0;
+ font-size:12px;
+}
+.app-icon{
+ width:64px;height:64px;
+ margin:0 auto 8px;border-radius:17px;
+ background:#252e25;
+ border:1px solid #52634c;
+ display:grid;place-items:center;
+ font-size:29px;
+ box-shadow:0 4px 10px #0006;
+}
+.app:active .app-icon{background:#8bc34a;color:#111}
+#dock{
+ display:flex;justify-content:space-around;
+ background:#111b12;padding:15px 5px;
+ border-top:1px solid #43513e;
+}
+#dock button{
+ background:none;border:0;color:white;font-size:23px;
+}
+.screen{
+ display:none;
+ min-height:calc(100dvh - 34px);
+ background:#151515;padding-bottom:25px;
+}
+.screen.active{display:block}
+.screen-head{
+ background:#202820;padding:16px;
+ display:flex;align-items:center;gap:12px;
+ border-bottom:2px solid #8bc34a;
+}
+.screen-head button{
+ background:#333;color:white;border:0;
+ padding:9px 12px;border-radius:5px;
+}
+.screen-head strong{color:#a6d66b}
+.content{padding:15px}
+input,textarea{
+ width:100%;padding:13px;margin-bottom:10px;
+ background:#292929;color:white;
+ border:1px solid #555;border-radius:5px;
+ font-size:15px;
+}
 button{
- border:0;padding:12px;background:#8bc34a;
- color:#111;font-weight:bold;border-radius:4px;
  cursor:pointer;
 }
-.tabs button{flex:1;font-size:11px}
-main{padding:15px;padding-bottom:75px}
-.hidden{display:none!important}
-input{
- width:100%;padding:13px;background:#292929;
- color:white;border:1px solid #555;
- border-radius:4px;margin-bottom:10px;
- font-size:16px;
+.action{
+ background:#8bc34a;color:#101510;
+ border:0;padding:12px;border-radius:5px;
+ font-weight:bold;
 }
-.toolbar{display:flex;gap:8px;margin-bottom:15px}
-.toolbar input{flex:1;min-width:0}
+.secondary{background:#444;color:white}
+.danger{background:#9b3939;color:white}
 .contact{
- background:#222;padding:13px;margin-bottom:10px;
- border-left:4px solid #8bc34a;border-radius:4px;
  display:flex;align-items:center;gap:10px;
+ background:#252525;padding:12px;
+ border-left:3px solid #8bc34a;
+ margin-bottom:9px;border-radius:4px;
 }
 .avatar{
  width:42px;height:42px;border-radius:50%;
  background:#8bc34a;color:#111;
  display:grid;place-items:center;font-weight:bold;
- flex-shrink:0;
 }
 .details{flex:1;min-width:0}
-.details h3{margin:0 0 5px}
-.details p{margin:0;color:#aaa;font-size:13px}
-.actions{display:flex;flex-wrap:wrap;gap:4px}
-.actions button{padding:8px;font-size:10px}
-.delete{background:#a33;color:white}
-.favorite{background:#333;color:#8bc34a}
-#form{
- display:none;background:#202020;padding:15px;
- border:1px solid #8bc34a;margin-bottom:15px;
+.details p{color:#aaa;margin:4px 0;font-size:13px;overflow-wrap:anywhere}
+.details strong{overflow-wrap:anywhere}
+.small-buttons{display:flex;gap:4px;flex-wrap:wrap}
+.small-buttons button{padding:8px;border:0;border-radius:4px}
+.dial-display{
+ background:#222;padding:20px;
+ text-align:center;border-radius:8px;
+ margin-bottom:15px;
 }
-.empty{text-align:center;padding:35px;color:#888}
-#dialer{max-width:400px;margin:auto}
-.dial-screen{
- background:#202020;padding:18px;
- border:1px solid #444;border-radius:6px;
- text-align:center;margin-bottom:15px;
-}
-#number{
+#dialNumber{
  background:transparent;border:0;
  text-align:center;font-size:27px;
- letter-spacing:3px;margin:0;
+ letter-spacing:2px;
 }
-.dial-grid{
+.keypad{
  display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;
+ gap:10px;max-width:310px;margin:auto;
 }
-.dial-grid button{
- height:65px;background:#292929;
- color:white;font-size:25px;border:1px solid #444;
- border-radius:50%;max-width:75px;width:100%;
- margin:auto;
+.keypad button{
+ background:#292929;color:white;
+ border:1px solid #444;border-radius:50%;
+ width:70px;height:70px;margin:auto;
+ font-size:24px;
 }
-.dial-grid button:active{background:#8bc34a;color:#111}
-.dial-actions{
- display:flex;justify-content:center;
- gap:12px;margin-top:20px;
+.keypad button:active{background:#8bc34a;color:#111}
+.messages{display:flex;flex-direction:column;gap:10px}
+.bubble{
+ padding:12px;border-radius:12px;
+ max-width:85%;background:#333;
+ overflow-wrap:anywhere;
 }
-.call-btn{
- background:#8bc34a;color:#111;
- border-radius:50px;padding:15px 35px;
+.bubble.mine{
+ background:#486b36;align-self:flex-end;
 }
-.back-btn{background:#444;color:white}
-#settings{
- display:none;background:#202020;
- padding:15px;border:1px solid #8bc34a;
+.message-compose{display:flex;gap:7px;margin-top:15px}
+.message-compose input{margin:0;min-width:0;flex:1}
+#cameraVideo{
+ width:100%;background:#000;
+ border-radius:8px;
 }
+#cameraCanvas{width:100%;display:none}
+.setting{
+ background:#252525;padding:15px;
+ margin-bottom:10px;border-radius:6px;
+}
+.setting button{margin:4px}
+#browserFrame{
+ width:100%;height:65vh;border:0;
+ background:white;
+}
+.empty{text-align:center;color:#888;padding:30px}
 footer{
- position:fixed;bottom:0;width:100%;
- background:#191919;border-top:1px solid #444;
- padding:13px;text-align:center;
- color:#8bc34a;font-size:11px;
+ text-align:center;color:#8bc34a;
+ padding:15px;font-size:11px;
 }
 </style>
 </head>
-
 <body>
+<div id="phone">
 
-<header>
- <div class="brand">GRAND THEFT CONTACTS</div>
- <div class="sub">IFRUIT NETWORK • LOS SANTOS</div>
-</header>
-
-<div class="tabs">
- <button onclick="showTab('contacts')">CONTACTS</button>
- <button onclick="showTab('dialer')">DIALER</button>
- <button onclick="showTab('favorites')">★ FAVS</button>
- <button onclick="showTab('settings')">SETTINGS</button>
+<div id="status">
+ <span id="statusTime">12:00</span>
+ <span>● ● ● ▰</span>
 </div>
 
-<main>
+<!-- HOME SCREEN -->
+<section id="home" class="screen active">
+<header>
+ <div class="logo">GRAND THEFT PHONE</div>
+ <span>V</span>
+</header>
 
-<section id="contactsTab">
- <div class="toolbar">
-  <input id="search" placeholder="Search contacts..." oninput="render()">
-  <button onclick="showForm()">+ ADD</button>
- </div>
+<div id="clock">12:00</div>
+<div id="date">LOS SANTOS</div>
 
- <div id="form">
-  <h3 id="formTitle">NEW CONTACT</h3>
-  <input id="name" placeholder="Full name">
-  <input id="phone" type="tel" placeholder="Phone number">
-  <input id="note" placeholder="Description">
-  <button onclick="saveContact()">SAVE</button>
-  <button onclick="hideForm()" style="background:#555;color:white">CANCEL</button>
- </div>
+<div class="grid">
+ <button class="app" onclick="openApp('contacts')">
+  <div class="app-icon">👤</div>Contacts
+ </button>
+ <button class="app" onclick="openApp('messages')">
+  <div class="app-icon">💬</div>Messages
+ </button>
+ <button class="app" onclick="openApp('dialer')">
+  <div class="app-icon">☎️</div>Phone
+ </button>
+ <button class="app" onclick="openApp('browser')">
+  <div class="app-icon">🌐</div>Internet
+ </button>
+ <button class="app" onclick="openApp('camera')">
+  <div class="app-icon">📷</div>Camera
+ </button>
+ <button class="app" onclick="openApp('gallery')">
+  <div class="app-icon">🖼️</div>Gallery
+ </button>
+ <button class="app" onclick="openApp('settings')">
+  <div class="app-icon">⚙️</div>Settings
+ </button>
+ <button class="app" onclick="openApp('about')">
+  <div class="app-icon">📱</div>About
+ </button>
+</div>
 
- <div id="contactList"></div>
+<div id="dock">
+ <button onclick="openApp('dialer')">☎️</button>
+ <button onclick="openApp('contacts')">👤</button>
+ <button onclick="openApp('messages')">💬</button>
+</div>
 </section>
 
-<section id="dialer" class="hidden">
- <h3 style="color:#8bc34a">PHONE DIALER</h3>
-
- <div class="dial-screen">
-  <input id="number" placeholder="Enter number" type="tel">
-  <div style="color:#888;font-size:11px">IFRUIT MOBILE</div>
+<!-- CONTACTS -->
+<section id="contacts" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>CONTACTS</strong>
  </div>
-
- <div class="dial-grid">
-  <button onclick="addDigit('1')">1</button>
-  <button onclick="addDigit('2')">2</button>
-  <button onclick="addDigit('3')">3</button>
-  <button onclick="addDigit('4')">4</button>
-  <button onclick="addDigit('5')">5</button>
-  <button onclick="addDigit('6')">6</button>
-  <button onclick="addDigit('7')">7</button>
-  <button onclick="addDigit('8')">8</button>
-  <button onclick="addDigit('9')">9</button>
-  <button onclick="addDigit('*')">*</button>
-  <button onclick="addDigit('0')">0</button>
-  <button onclick="addDigit('#')">#</button>
- </div>
-
- <div class="dial-actions">
-  <button class="back-btn" onclick="backspace()">⌫</button>
-  <button class="call-btn" onclick="makeCall()">📞 CALL</button>
-  <button class="back-btn" onclick="clearNumber()">CLEAR</button>
+ <div class="content">
+  <input id="contactSearch" placeholder="Search contacts..." oninput="renderContacts()">
+  <button class="action" onclick="showContactForm()">+ NEW CONTACT</button>
+  <div id="contactForm" style="display:none;margin-top:15px">
+   <h3>CONTACT DETAILS</h3>
+   <input id="contactName" placeholder="Name">
+   <input id="contactPhone" placeholder="Phone number">
+   <input id="contactNote" placeholder="Description">
+   <button class="action" onclick="saveContact()">SAVE</button>
+   <button class="secondary" onclick="hideContactForm()">CANCEL</button>
+  </div>
+  <div id="contactList" style="margin-top:15px"></div>
  </div>
 </section>
 
-<section id="settings">
- <h3 style="color:#8bc34a">DEVICE SETTINGS</h3>
- <p>GRAND THEFT CONTACTS V3.0</p>
- <p>IFRUIT MOBILE NETWORK</p>
- <button onclick="exportContacts()">EXPORT CONTACTS</button>
+<!-- DIALER -->
+<section id="dialer" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>PHONE</strong>
+ </div>
+ <div class="content">
+  <div class="dial-display">
+   <input id="dialNumber" placeholder="Enter number" type="tel">
+   <p style="color:#888">IFRUIT MOBILE</p>
+  </div>
+  <div class="keypad">
+   <button onclick="digit('1')">1</button>
+   <button onclick="digit('2')">2</button>
+   <button onclick="digit('3')">3</button>
+   <button onclick="digit('4')">4</button>
+   <button onclick="digit('5')">5</button>
+   <button onclick="digit('6')">6</button>
+   <button onclick="digit('7')">7</button>
+   <button onclick="digit('8')">8</button>
+   <button onclick="digit('9')">9</button>
+   <button onclick="digit('*')">*</button>
+   <button onclick="digit('0')">0</button>
+   <button onclick="digit('#')">#</button>
+  </div>
+  <div style="display:flex;justify-content:center;gap:10px;margin-top:20px">
+   <button class="secondary" onclick="backspace()">⌫</button>
+   <button class="action" onclick="callNumber()">📞 CALL</button>
+   <button class="secondary" onclick="clearDial()">CLEAR</button>
+  </div>
+ </div>
 </section>
 
-</main>
+<!-- MESSAGES -->
+<section id="messages" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>MESSAGES</strong>
+ </div>
+ <div class="content">
+  <h3>CONVERSATIONS</h3>
+  <input id="messageName" placeholder="Conversation name">
+  <button class="action" onclick="newConversation()">NEW CONVERSATION</button>
+  <div id="conversationList" style="margin-top:15px"></div>
+  <div id="chat" style="display:none">
+   <h3 id="chatTitle"></h3>
+   <div id="chatMessages" class="messages"></div>
+   <div class="message-compose">
+    <input id="chatInput" placeholder="Write a message...">
+    <button class="action" onclick="sendMessage()">SEND</button>
+   </div>
+   <button class="secondary" style="margin-top:12px" onclick="closeChat()">BACK</button>
+  </div>
+ </div>
+</section>
+
+<!-- INTERNET -->
+<section id="browser" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>INTERNET</strong>
+ </div>
+ <div class="content">
+  <h3>WEB BROWSER</h3>
+  <input id="webAddress" placeholder="Enter website or search">
+  <button class="action" onclick="browse()">GO</button>
+  <p style="color:#aaa;font-size:12px">
+   Websites open in a separate browser tab.
+  </p>
+ </div>
+</section>
+
+<!-- CAMERA -->
+<section id="camera" class="screen">
+ <div class="screen-head">
+  <button onclick="stopCamera();goHome()">←</button>
+  <strong>CAMERA</strong>
+ </div>
+ <div class="content">
+  <video id="cameraVideo" autoplay playsinline></video>
+  <canvas id="cameraCanvas"></canvas>
+  <button class="action" onclick="startCamera()">START CAMERA</button>
+  <button class="action" onclick="takePhoto()">TAKE PHOTO</button>
+  <p id="cameraStatus" style="color:#aaa"></p>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>GALLERY</strong>
+ </div>
+ <div class="content">
+  <div id="photoGallery" class="empty">NO PHOTOS YET</div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>SETTINGS</strong>
+ </div>
+ <div class="content">
+  <div class="setting">
+   <h3>WALLPAPER</h3>
+   <button class="action" onclick="wallpaper('#293b2b')">GREEN</button>
+   <button class="action" onclick="wallpaper('#17283c')">BLUE</button>
+   <button class="action" onclick="wallpaper('#392525')">RED</button>
+   <button class="action" onclick="wallpaper('#282828')">DARK</button>
+  </div>
+  <div class="setting">
+   <h3>PHONE INFORMATION</h3>
+   <p>Grand Theft Phone</p>
+   <p>Version 4.0</p>
+   <p>iFruit-inspired interface</p>
+  </div>
+  <div class="setting">
+   <h3>DATA</h3>
+   <button class="action" onclick="exportData()">EXPORT CONTACTS</button>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="screen">
+ <div class="screen-head">
+  <button onclick="goHome()">←</button>
+  <strong>ABOUT</strong>
+ </div>
+ <div class="content">
+  <h2 style="color:#8bc34a">GRAND THEFT PHONE</h2>
+  <p>A fan-made GTA-inspired smartphone experience.</p>
+  <p>Version 4.0</p>
+  <p>Created with HTML, CSS and JavaScript.</p>
+ </div>
+</section>
 
 <footer>LOS SANTOS • IFRUIT MOBILE</footer>
+</div>
 
 <script>
+const $=id=>document.getElementById(id);
+
+function updateClock(){
+ const now=new Date();
+ $('clock').textContent=now.toLocaleTimeString([],{
+  hour:'2-digit',minute:'2-digit'
+ });
+ $('statusTime').textContent=$('clock').textContent;
+ $('date').textContent=now.toLocaleDateString([],{
+  weekday:'long',month:'long',day:'numeric'
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function openApp(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ $(id).classList.add('active');
+ if(id==='contacts')renderContacts();
+ if(id==='messages')renderConversations();
+ if(id==='gallery')renderGallery();
+}
+
+function goHome(){
+ stopCamera();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ $('home').classList.add('active');
+}
+
 let contacts=JSON.parse(localStorage.getItem('gtc_contacts')||'[]');
 let editId=null;
-let activeTab='contacts';
 
-function save(){
+function saveContacts(){
  localStorage.setItem('gtc_contacts',JSON.stringify(contacts));
 }
 
-function showTab(tab){
- activeTab=tab;
- document.getElementById('contactsTab').classList.toggle('hidden',tab!=='contacts'&&tab!=='favorites');
- document.getElementById('dialer').classList.toggle('hidden',tab!=='dialer');
- document.getElementById('settings').style.display=tab==='settings'?'block':'none';
- document.getElementById('search').value='';
- hideForm();
- render();
-}
-
-function addDigit(d){
- document.getElementById('number').value+=d;
-}
-
-function backspace(){
- let n=document.getElementById('number');
- n.value=n.value.slice(0,-1);
-}
-
-function clearNumber(){
- document.getElementById('number').value='';
-}
-
-function makeCall(){
- let number=document.getElementById('number').value.trim();
- if(!number)return alert('Enter a phone number first!');
- if(!/^[0-9+*#().\-\s]+$/.test(number))
- return alert('Please enter a valid phone number.');
- window.location.href='tel:'+number;
-}
-
-function showForm(id=null){
+function showContactForm(id=null){
  editId=id;
- document.getElementById('form').style.display='block';
  let c=contacts.find(x=>x.id===id);
- document.getElementById('formTitle').textContent=id===null?'NEW CONTACT':'EDIT CONTACT';
- document.getElementById('name').value=c?.name||'';
- document.getElementById('phone').value=c?.phone||'';
- document.getElementById('note').value=c?.note||'';
+ $('contactForm').style.display='block';
+ $('contactName').value=c?.name||'';
+ $('contactPhone').value=c?.phone||'';
+ $('contactNote').value=c?.note||'';
 }
-
-function hideForm(){
- document.getElementById('form').style.display='none';
+function hideContactForm(){
+ $('contactForm').style.display='none';
  editId=null;
 }
-
 function saveContact(){
- let name=document.getElementById('name').value.trim();
- let phone=document.getElementById('phone').value.trim();
- let note=document.getElementById('note').value.trim();
-
- if(!name||!phone)return alert('Enter a name and number!');
-
+ let name=$('contactName').value.trim();
+ let phone=$('contactPhone').value.trim();
+ let note=$('contactNote').value.trim();
+ if(!name||!phone)return alert('Enter a name and phone number.');
  if(editId!==null){
- let c=contacts.find(x=>x.id===editId);
- c.name=name;c.phone=phone;c.note=note;
+  let c=contacts.find(x=>x.id===editId);
+  c.name=name;c.phone=phone;c.note=note;
  }else{
- contacts.push({id:Date.now(),name,phone,note,favorite:false});
+  contacts.push({id:Date.now(),name,phone,note,favorite:false});
  }
-
- save();hideForm();render();
+ saveContacts();hideContactForm();renderContacts();
 }
-
-function deleteContact(id){
- if(confirm('Delete this contact?')){
- contacts=contacts.filter(c=>c.id!==id);
- save();render();
- }
-}
-
-function toggleFavorite(id){
- let c=contacts.find(x=>x.id===id);
- c.favorite=!c.favorite;
- save();render();
-}
-
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({
  '&':'&amp;','<':'&lt;','>':'&gt;',
  '"':'&quot;',"'":'&#39;'
  })[c]);
 }
-
-function render(){
- let q=document.getElementById('search').value.toLowerCase();
-
- let list=contacts.filter(c=>{
- let matches=c.name.toLowerCase().includes(q)||c.phone.includes(q);
- return matches&&(activeTab!=='favorites'||c.favorite);
- });
-
- let area=document.getElementById('contactList');
-
- if(!list.length){
- area.innerHTML='<div class="empty">NO CONTACTS FOUND</div>';
- return;
- }
-
- area.innerHTML=list.map(c=>`
+function renderContacts(){
+ let q=$('contactSearch').value.toLowerCase();
+ let list=contacts.filter(c=>
+ c.name.toLowerCase().includes(q)||c.phone.includes(q)
+ );
+ $('contactList').innerHTML=list.length?list.map(c=>`
  <div class="contact">
-  <div class="avatar">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
+  <div class="avatar">${escapeHTML(c.name[0].toUpperCase())}</div>
   <div class="details">
-   <h3>${escapeHTML(c.name)} ${c.favorite?'★':''}</h3>
+   <strong>${escapeHTML(c.name)}</strong>
    <p>${escapeHTML(c.phone)}</p>
-   <p>${escapeHTML(c.note||'')}</p>
   </div>
-  <div class="actions">
-   <button onclick="callContact(${c.id})">CALL</button>
-   <button class="favorite" onclick="toggleFavorite(${c.id})">★</button>
-   <button onclick="showForm(${c.id})">EDIT</button>
-   <button class="delete" onclick="deleteContact(${c.id})">X</button>
+  <div class="small-buttons">
+   <button class="action" onclick="callContact(${c.id})">CALL</button>
+   <button class="secondary" onclick="showContactForm(${c.id})">EDIT</button>
+   <button class="danger" onclick="deleteContact(${c.id})">X</button>
   </div>
- </div>`).join('');
+ </div>`).join(''):'<div class="empty">NO CONTACTS</div>';
 }
-
+function deleteContact(id){
+ if(confirm('Delete this contact?')){
+  contacts=contacts.filter(c=>c.id!==id);
+  saveContacts();renderContacts();
+ }
+}
 function callContact(id){
  let c=contacts.find(x=>x.id===id);
- if(c)window.location.href='tel:'+encodeURIComponent(c.phone);
+ if(c)location.href='tel:'+encodeURIComponent(c.phone);
 }
 
-function exportContacts(){
- let blob=new Blob([JSON.stringify(contacts,null,2)],{type:'application/json'});
+function digit(n){$('dialNumber').value+=$('dialNumber')&&n}
+function backspace(){
+ $('dialNumber').value=$('dialNumber').value.slice(0,-1);
+}
+function clearDial(){$('dialNumber').value=''}
+function callNumber(){
+ let n=$('dialNumber').value.trim();
+ if(!n)return alert('Enter a phone number.');
+ if(!/^[0-9+*#().\-\s]+$/.test(n))return alert('Invalid number.');
+ location.href='tel:'+n;
+}
+
+let conversations=JSON.parse(localStorage.getItem('gtp_messages')||'[]');
+let currentChat=null;
+function saveMessages(){
+ localStorage.setItem('gtp_messages',JSON.stringify(conversations));
+}
+function newConversation(){
+ let name=$('messageName').value.trim();
+ if(!name)return alert('Enter a conversation name.');
+ let c={id:Date.now(),name,messages:[]};
+ conversations.push(c);saveMessages();
+ $('messageName').value='';
+ openChat(c.id);
+}
+function renderConversations(){
+ $('conversationList').innerHTML=conversations.length?
+ conversations.map(c=>`
+ <div class="contact">
+  <div class="avatar">💬</div>
+  <div class="details">
+   <strong>${escapeHTML(c.name)}</strong>
+   <p>${c.messages.length?escapeHTML(c.messages[c.messages.length-1].text):'New conversation'}</p>
+  </div>
+  <button class="action" onclick="openChat(${c.id})">OPEN</button>
+ </div>`).join(''):'<div class="empty">NO CONVERSATIONS</div>';
+}
+function openChat(id){
+ currentChat=conversations.find(c=>c.id===id);
+ if(!currentChat)return;
+ $('chat').style.display='block';
+ $('chatTitle').textContent=currentChat.name;
+ $('chatMessages').innerHTML=currentChat.messages.map(m=>
+ `<div class="bubble mine">${escapeHTML(m.text)}</div>`
+ ).join('');
+ $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+}
+function sendMessage(){
+ let text=$('chatInput').value.trim();
+ if(!text||!currentChat)return;
+ currentChat.messages.push({text,time:Date.now()});
+ $('chatInput').value='';
+ saveMessages();openChat(currentChat.id);
+}
+function closeChat(){
+ currentChat=null;$('chat').style.display='none';
+ renderConversations();
+}
+
+function browse(){
+ let q=$('webAddress').value.trim();
+ if(!q)return;
+ let url;
+ try{
+  url=new URL(q.includes('://')?q:'https://'+q);
+  if(!url.hostname.includes('.'))throw new Error();
+ }catch(e){
+  url=new URL('https://www.google.com/search?q='+encodeURIComponent(q));
+ }
+ window.open(url.href,'_blank','noopener');
+}
+
+let cameraStream=null;
+async function startCamera(){
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  $('cameraVideo').srcObject=cameraStream;
+  $('cameraStatus').textContent='CAMERA READY';
+ }catch(e){
+  $('cameraStatus').textContent='Camera unavailable or permission denied.';
+ }
+}
+function stopCamera(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(t=>t.stop());
+  cameraStream=null;
+ }
+}
+function takePhoto(){
+ let v=$('cameraVideo');
+ if(!cameraStream||!v.videoWidth)return alert('Start the camera first.');
+ let canvas=$('cameraCanvas');
+ canvas.width=v.videoWidth;canvas.height=v.videoHeight;
+ canvas.getContext('2d').drawImage(v,0,0);
+ try{
+  let photos=JSON.parse(localStorage.getItem('gtp_photos')||'[]');
+  photos.push(canvas.toDataURL('image/jpeg',0.75));
+  localStorage.setItem('gtp_photos',JSON.stringify(photos));
+  $('cameraStatus').textContent='PHOTO SAVED TO GALLERY';
+ }catch(e){
+  alert('Storage full. Export or remove some photos.');
+ }
+}
+function renderGallery(){
+ let photos=JSON.parse(localStorage.getItem('gtp_photos')||'[]');
+ $('photoGallery').innerHTML=photos.length?photos.map((p,i)=>
+ `<div style="margin-bottom:12px">
+ <img src="${p}" style="width:100%;border-radius:8px">
+ <button class="danger" onclick="deletePhoto(${i})">DELETE PHOTO</button>
+ </div>`).join(''):'<div class="empty">NO PHOTOS YET</div>';
+}
+function deletePhoto(i){
+ let photos=JSON.parse(localStorage.getItem('gtp_photos')||'[]');
+ photos.splice(i,1);
+ localStorage.setItem('gtp_photos',JSON.stringify(photos));
+ renderGallery();
+}
+function wallpaper(color){
+ $('home').style.background=color;
+ localStorage.setItem('gtp_wallpaper',color);
+}
+wallpaper(localStorage.getItem('gtp_wallpaper')||'#293b2b');
+
+function exportData(){
+ let data=JSON.stringify(contacts,null,2);
+ let blob=new Blob([data],{type:'application/json'});
  let url=URL.createObjectURL(blob);
  let a=document.createElement('a');
  a.href=url;a.download='grand-theft-contacts.json';
- a.click();
- URL.revokeObjectURL(url);
+ a.click();URL.revokeObjectURL(url);
 }
 
-render();
+renderContacts();
 </script>
-
 </body>
 </html>
