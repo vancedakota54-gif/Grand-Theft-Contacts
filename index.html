@@ -5,77 +5,175 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151515">
-<title>Grand Theft Contacts</title>
+<title>Grand Theft Contacts V3</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#191919;padding:20px;border-bottom:3px solid #8bc34a}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#191919;padding:20px;
+ border-bottom:3px solid #8bc34a;
+}
 .brand{color:#8bc34a;font-size:20px;font-weight:bold}
 .sub{color:#888;font-size:11px;margin-top:5px}
-.tabs{display:flex;background:#222;padding:10px;gap:8px}
-.tabs button{flex:1}
-button{border:0;padding:12px;background:#8bc34a;color:#111;font-weight:bold;border-radius:4px}
-button:active{opacity:.7}
-main{padding:15px;padding-bottom:80px}
-input{width:100%;padding:13px;background:#292929;color:white;border:1px solid #555;border-radius:4px;margin-bottom:10px}
+.tabs{display:flex;background:#222;padding:9px;gap:5px}
+button{
+ border:0;padding:12px;background:#8bc34a;
+ color:#111;font-weight:bold;border-radius:4px;
+ cursor:pointer;
+}
+.tabs button{flex:1;font-size:11px}
+main{padding:15px;padding-bottom:75px}
+.hidden{display:none!important}
+input{
+ width:100%;padding:13px;background:#292929;
+ color:white;border:1px solid #555;
+ border-radius:4px;margin-bottom:10px;
+ font-size:16px;
+}
 .toolbar{display:flex;gap:8px;margin-bottom:15px}
-.toolbar input{margin:0;flex:1;min-width:0}
-.toolbar button{white-space:nowrap}
-.contact{background:#222;padding:13px;margin-bottom:10px;border-left:4px solid #8bc34a;border-radius:4px;display:flex;align-items:center;gap:12px}
-.avatar{width:45px;height:45px;border-radius:50%;background:#8bc34a;color:#111;display:grid;place-items:center;font-weight:bold;font-size:18px;flex-shrink:0}
+.toolbar input{flex:1;min-width:0}
+.contact{
+ background:#222;padding:13px;margin-bottom:10px;
+ border-left:4px solid #8bc34a;border-radius:4px;
+ display:flex;align-items:center;gap:10px;
+}
+.avatar{
+ width:42px;height:42px;border-radius:50%;
+ background:#8bc34a;color:#111;
+ display:grid;place-items:center;font-weight:bold;
+ flex-shrink:0;
+}
 .details{flex:1;min-width:0}
-.details h3{margin:0 0 5px;font-size:16px}
-.details p{margin:0;color:#aaa;font-size:13px;overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
-.actions button{padding:8px;font-size:11px}
+.details h3{margin:0 0 5px}
+.details p{margin:0;color:#aaa;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:4px}
+.actions button{padding:8px;font-size:10px}
 .delete{background:#a33;color:white}
 .favorite{background:#333;color:#8bc34a}
-#form,#settings{display:none;background:#202020;padding:15px;border:1px solid #8bc34a;margin-bottom:15px;border-radius:5px}
-#form h3,#settings h3{color:#8bc34a}
-.empty{text-align:center;padding:40px 10px;color:#888}
-footer{position:fixed;bottom:0;background:#191919;border-top:1px solid #444;padding:13px;width:100%;text-align:center;color:#8bc34a;font-size:11px}
-.hidden{display:none!important}
+#form{
+ display:none;background:#202020;padding:15px;
+ border:1px solid #8bc34a;margin-bottom:15px;
+}
+.empty{text-align:center;padding:35px;color:#888}
+#dialer{max-width:400px;margin:auto}
+.dial-screen{
+ background:#202020;padding:18px;
+ border:1px solid #444;border-radius:6px;
+ text-align:center;margin-bottom:15px;
+}
+#number{
+ background:transparent;border:0;
+ text-align:center;font-size:27px;
+ letter-spacing:3px;margin:0;
+}
+.dial-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.dial-grid button{
+ height:65px;background:#292929;
+ color:white;font-size:25px;border:1px solid #444;
+ border-radius:50%;max-width:75px;width:100%;
+ margin:auto;
+}
+.dial-grid button:active{background:#8bc34a;color:#111}
+.dial-actions{
+ display:flex;justify-content:center;
+ gap:12px;margin-top:20px;
+}
+.call-btn{
+ background:#8bc34a;color:#111;
+ border-radius:50px;padding:15px 35px;
+}
+.back-btn{background:#444;color:white}
+#settings{
+ display:none;background:#202020;
+ padding:15px;border:1px solid #8bc34a;
+}
+footer{
+ position:fixed;bottom:0;width:100%;
+ background:#191919;border-top:1px solid #444;
+ padding:13px;text-align:center;
+ color:#8bc34a;font-size:11px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="brand">GRAND THEFT CONTACTS</div>
-<div class="sub">IFRUIT NETWORK • LOS SANTOS</div>
+ <div class="brand">GRAND THEFT CONTACTS</div>
+ <div class="sub">IFRUIT NETWORK • LOS SANTOS</div>
 </header>
 
 <div class="tabs">
-<button onclick="showTab('contacts')">CONTACTS</button>
-<button onclick="showTab('favorites')">★ FAVORITES</button>
-<button onclick="showTab('settings')">SETTINGS</button>
+ <button onclick="showTab('contacts')">CONTACTS</button>
+ <button onclick="showTab('dialer')">DIALER</button>
+ <button onclick="showTab('favorites')">★ FAVS</button>
+ <button onclick="showTab('settings')">SETTINGS</button>
 </div>
 
 <main>
-<div id="contactsTab">
-<div class="toolbar">
-<input id="search" placeholder="Search contacts..." oninput="render()">
-<button onclick="showForm()">+ ADD</button>
-</div>
 
-<div id="form">
-<h3 id="formTitle">NEW CONTACT</h3>
-<input id="name" placeholder="Full name">
-<input id="phone" type="tel" placeholder="Phone number">
-<input id="note" placeholder="Description">
-<button onclick="saveContact()">SAVE</button>
-<button onclick="hideForm()" style="background:#555;color:white">CANCEL</button>
-</div>
+<section id="contactsTab">
+ <div class="toolbar">
+  <input id="search" placeholder="Search contacts..." oninput="render()">
+  <button onclick="showForm()">+ ADD</button>
+ </div>
 
-<div id="contactList"></div>
-</div>
+ <div id="form">
+  <h3 id="formTitle">NEW CONTACT</h3>
+  <input id="name" placeholder="Full name">
+  <input id="phone" type="tel" placeholder="Phone number">
+  <input id="note" placeholder="Description">
+  <button onclick="saveContact()">SAVE</button>
+  <button onclick="hideForm()" style="background:#555;color:white">CANCEL</button>
+ </div>
 
-<div id="settings">
-<h3>DEVICE SETTINGS</h3>
-<p>GRAND THEFT CONTACTS</p>
-<p>Version 2.0</p>
-<p>Storage: This device's browser</p>
-<button onclick="exportContacts()">EXPORT CONTACTS</button>
-</div>
+ <div id="contactList"></div>
+</section>
+
+<section id="dialer" class="hidden">
+ <h3 style="color:#8bc34a">PHONE DIALER</h3>
+
+ <div class="dial-screen">
+  <input id="number" placeholder="Enter number" type="tel">
+  <div style="color:#888;font-size:11px">IFRUIT MOBILE</div>
+ </div>
+
+ <div class="dial-grid">
+  <button onclick="addDigit('1')">1</button>
+  <button onclick="addDigit('2')">2</button>
+  <button onclick="addDigit('3')">3</button>
+  <button onclick="addDigit('4')">4</button>
+  <button onclick="addDigit('5')">5</button>
+  <button onclick="addDigit('6')">6</button>
+  <button onclick="addDigit('7')">7</button>
+  <button onclick="addDigit('8')">8</button>
+  <button onclick="addDigit('9')">9</button>
+  <button onclick="addDigit('*')">*</button>
+  <button onclick="addDigit('0')">0</button>
+  <button onclick="addDigit('#')">#</button>
+ </div>
+
+ <div class="dial-actions">
+  <button class="back-btn" onclick="backspace()">⌫</button>
+  <button class="call-btn" onclick="makeCall()">📞 CALL</button>
+  <button class="back-btn" onclick="clearNumber()">CLEAR</button>
+ </div>
+</section>
+
+<section id="settings">
+ <h3 style="color:#8bc34a">DEVICE SETTINGS</h3>
+ <p>GRAND THEFT CONTACTS V3.0</p>
+ <p>IFRUIT MOBILE NETWORK</p>
+ <button onclick="exportContacts()">EXPORT CONTACTS</button>
+</section>
+
 </main>
 
 <footer>LOS SANTOS • IFRUIT MOBILE</footer>
@@ -91,11 +189,33 @@ function save(){
 
 function showTab(tab){
  activeTab=tab;
- document.getElementById('contactsTab').classList.toggle('hidden',tab==='settings');
+ document.getElementById('contactsTab').classList.toggle('hidden',tab!=='contacts'&&tab!=='favorites');
+ document.getElementById('dialer').classList.toggle('hidden',tab!=='dialer');
  document.getElementById('settings').style.display=tab==='settings'?'block':'none';
  document.getElementById('search').value='';
  hideForm();
  render();
+}
+
+function addDigit(d){
+ document.getElementById('number').value+=d;
+}
+
+function backspace(){
+ let n=document.getElementById('number');
+ n.value=n.value.slice(0,-1);
+}
+
+function clearNumber(){
+ document.getElementById('number').value='';
+}
+
+function makeCall(){
+ let number=document.getElementById('number').value.trim();
+ if(!number)return alert('Enter a phone number first!');
+ if(!/^[0-9+*#().\-\s]+$/.test(number))
+ return alert('Please enter a valid phone number.');
+ window.location.href='tel:'+number;
 }
 
 function showForm(id=null){
@@ -117,13 +237,16 @@ function saveContact(){
  let name=document.getElementById('name').value.trim();
  let phone=document.getElementById('phone').value.trim();
  let note=document.getElementById('note').value.trim();
+
  if(!name||!phone)return alert('Enter a name and number!');
+
  if(editId!==null){
  let c=contacts.find(x=>x.id===editId);
  c.name=name;c.phone=phone;c.note=note;
  }else{
  contacts.push({id:Date.now(),name,phone,note,favorite:false});
  }
+
  save();hideForm();render();
 }
 
@@ -149,30 +272,39 @@ function escapeHTML(s){
 
 function render(){
  let q=document.getElementById('search').value.toLowerCase();
+
  let list=contacts.filter(c=>{
  let matches=c.name.toLowerCase().includes(q)||c.phone.includes(q);
  return matches&&(activeTab!=='favorites'||c.favorite);
  });
+
  let area=document.getElementById('contactList');
+
  if(!list.length){
  area.innerHTML='<div class="empty">NO CONTACTS FOUND</div>';
  return;
  }
+
  area.innerHTML=list.map(c=>`
  <div class="contact">
- <div class="avatar">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
- <div class="details">
- <h3>${escapeHTML(c.name)} ${c.favorite?'★':''}</h3>
- <p>${escapeHTML(c.phone)}</p>
- <p>${escapeHTML(c.note||'')}</p>
- </div>
- <div class="actions">
- <button onclick="location.href='tel:'+encodeURIComponent(${JSON.stringify(c.phone)})">CALL</button>
- <button class="favorite" onclick="toggleFavorite(${c.id})">★</button>
- <button onclick="showForm(${c.id})">EDIT</button>
- <button class="delete" onclick="deleteContact(${c.id})">X</button>
- </div>
+  <div class="avatar">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
+  <div class="details">
+   <h3>${escapeHTML(c.name)} ${c.favorite?'★':''}</h3>
+   <p>${escapeHTML(c.phone)}</p>
+   <p>${escapeHTML(c.note||'')}</p>
+  </div>
+  <div class="actions">
+   <button onclick="callContact(${c.id})">CALL</button>
+   <button class="favorite" onclick="toggleFavorite(${c.id})">★</button>
+   <button onclick="showForm(${c.id})">EDIT</button>
+   <button class="delete" onclick="deleteContact(${c.id})">X</button>
+  </div>
  </div>`).join('');
+}
+
+function callContact(id){
+ let c=contacts.find(x=>x.id===id);
+ if(c)window.location.href='tel:'+encodeURIComponent(c.phone);
 }
 
 function exportContacts(){
@@ -180,10 +312,12 @@ function exportContacts(){
  let url=URL.createObjectURL(blob);
  let a=document.createElement('a');
  a.href=url;a.download='grand-theft-contacts.json';
- a.click();URL.revokeObjectURL(url);
+ a.click();
+ URL.revokeObjectURL(url);
 }
 
 render();
 </script>
+
 </body>
 </html>
