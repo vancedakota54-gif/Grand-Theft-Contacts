@@ -604,4 +604,46 @@ function renderSnap(){
       </div>
       <small class="small">${p.reports?'Flagged for review':''}</small>
     </div>
-  `).join('')||'<p>No po
+  `).join('')||'<p>No posts yet.</p>';
+  $('dmList').innerHTML=dms
+    .filter(m=>m.from===username||m.to===username)
+    .map(m=>`
+      <div class="card">
+        <b>${escapeHTML(m.from)} → ${escapeHTML(m.to)}</b>
+        <p>${escapeHTML(m.text)}</p>
+        <small>${escapeHTML(m.date)}</small>
+      </div>
+    `).join('')||'<p>No messages yet.</p>';
+
+  $('notifications').innerHTML=notifications.slice(0,15)
+    .map(n=>`<div class="contact">🔔 ${escapeHTML(n)}</div>`)
+    .join('')||'<p>No notifications.</p>';
+}
+
+function escapeJS(value){
+  return String(value)
+    .replace(/\\/g,'\\\\')
+    .replace(/'/g,"\\'")
+    .replace(/"/g,'&quot;')
+    .replace(/</g,'&lt;');
+}
+
+const savedWallpaper=localStorage.getItem('gtp_wallpaper');
+if(savedWallpaper)$('phone').style.background=savedWallpaper;
+
+function updateClock(){
+  $('clock').textContent=new Date().toLocaleTimeString([],{
+    hour:'2-digit',
+    minute:'2-digit'
+  });
+}
+
+updateClock();
+setInterval(updateClock,30000);
+renderContacts();
+renderMessages();
+renderGallery();
+</script>
+</body>
+</html>
+
