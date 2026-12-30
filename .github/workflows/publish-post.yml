@@ -1,0 +1,59 @@
+name: Publish SnapMatic Posts
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: snapmatic-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: startsWith(github.event.issue.title, '[SnapMatic]')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Add post to shared feed
+        env:
+          POST_TITLE: ${{ github.event.issue.title }}
+          POST_BODY: ${{ github.event.issue.body }}
+          POST_USER: ${{ github.event.issue.user.login }}
+          POST_ID: ${{ github.event.issue.number }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const path = 'data/posts.json';
+          const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+
+          const caption = (process.env.POST_BODY || '').trim();
+
+          if (!caption || caption.length > 1000) {
+            process.exit(0);
+          }
+
+          data.posts.push({
+            id: Number(process.env.POST_ID),
+            user: process.env.POST_USER,
+            caption,
+            date: new Date().toISOString()
+          });
+
+          fs.writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
+          NODE
+
+      - name: Save shared feed
+        run: |
+          git config user.name "SnapMatic Bot"
+          git config user.email "actions@github.com"
+          git add data/posts.json
+          git commit -m "Publish SnapMatic post" || exit 0
+          git push
