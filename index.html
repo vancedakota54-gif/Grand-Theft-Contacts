@@ -3,452 +3,323 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Grand Theft Phone V5.2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Theft Phone</title>
 <style>
-:root{--green:#83d52b;--dark:#10140e;--panel:#20271d;--text:#f3f5ef;--muted:#a8b09f}
+:root{--green:#8bc53f;--dark:#101510;--panel:#202820}
 *{box-sizing:border-box}
-body{margin:0;background:#090b08;color:var(--text);font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
-button{border:0;cursor:pointer;color:white}
-#phone{width:min(100%,430px);min-height:100vh;margin:auto;background:var(--dark);overflow:hidden;position:relative}
-.status{height:32px;padding:8px 18px;display:flex;justify-content:space-between;font-size:12px;background:#090c08}
-.header{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;background:#151c11;border-bottom:1px solid #35412d}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px;color:var(--green)}
-.header small{color:var(--muted)}
-.screen{padding:20px;min-height:calc(100vh - 100px)}
-.hidden{display:none!important}
-h2{margin:5px 0 18px}
-h3{margin:8px 0}
-p{color:var(--muted);line-height:1.5}
-.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.app{background:#20291b;border:1px solid #35442d;border-radius:17px;padding:17px 5px;text-align:center;min-height:100px;transition:.2s}
-.app:active{transform:scale(.94)}
-.app .emoji{font-size:31px;display:block;margin-bottom:9px}
-.app span:last-child{font-size:12px;font-weight:bold}
-.green{color:var(--green)}
-.card{background:var(--panel);border:1px solid #36412f;border-radius:14px;padding:15px;margin-bottom:13px}
-.btn{background:var(--green);color:#10150c;padding:12px 16px;border-radius:10px;font-weight:bold;margin:5px 3px 5px 0}
-.btn.secondary{background:#394333;color:white}
-.btn.danger{background:#a83c38;color:white}
-input,textarea{width:100%;background:#11170f;border:1px solid #46513e;color:white;padding:13px;border-radius:9px;margin:6px 0 12px}
-textarea{min-height:75px;resize:vertical}
-.back{color:var(--green);background:none;padding:8px 0 16px;font-weight:bold}
-.contact{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #394333}
-.dial-display{font-size:27px;text-align:center;padding:20px;min-height:70px;color:var(--green)}
-.dial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.dial-grid button{height:65px;border-radius:50%;background:#283223;font-size:23px}
-.post-image{width:100%;max-height:300px;object-fit:cover;border-radius:10px;margin-top:10px}
-.profile-avatar{width:65px;height:65px;background:#394a2b;border-radius:50%;display:grid;place-items:center;font-size:30px}
-.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.post-actions button{background:#303b29;padding:9px 12px;border-radius:9px}
-.navbar{position:sticky;bottom:0;background:#151c11;border-top:1px solid #394333;display:flex;justify-content:space-around;padding:12px 4px}
-.navbar button{background:none;font-size:20px}
-.small{font-size:12px;color:var(--muted)}
-footer{text-align:center;padding:15px;color:#737d6b;font-size:11px}
-.character-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.character{background:#20291b;border:1px solid #46513e;border-radius:12px;padding:15px 8px;text-align:center;min-height:82px}
-.character strong{display:block;color:var(--green);margin-bottom:5px}
-.chat-log{height:48vh;min-height:260px;overflow-y:auto;background:#0c100a;border:1px solid #36412f;border-radius:12px;padding:12px;margin:12px 0}
-.bubble{max-width:88%;padding:10px 12px;border-radius:12px;margin:8px 0;line-height:1.4;overflow-wrap:anywhere}
-.bubble.user{margin-left:auto;background:#355326}
-.bubble.bot{margin-right:auto;background:#273023}
-.bubble small{display:block;color:#c2cbb9;font-size:10px;margin-bottom:4px}
-.chat-compose{display:flex;gap:8px;align-items:flex-end}
-.chat-compose textarea{margin:0;min-height:52px;flex:1}
+body{margin:0;background:#090d09;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:420px;min-height:100vh;background:linear-gradient(160deg,#293629,#101810 65%);position:relative;overflow:hidden;border-left:1px solid #384638;border-right:1px solid #384638}
+.status{height:35px;background:#090e09;display:flex;justify-content:space-between;align-items:center;padding:0 15px;font-size:12px;color:#d8e8d0}
+.header{height:12px;background:#121a12;border-bottom:2px solid var(--green)}
+.screen{padding:18px;min-height:calc(100vh - 105px);padding-bottom:85px}
+.clock{font-size:36px;font-weight:bold;margin:5px 0 10px}
+.date{color:#b8c7b0;font-size:13px;margin-bottom:25px}
+.section-title{color:var(--green);font-size:12px;letter-spacing:2px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px}
+.app{background:none;border:0;color:white;cursor:pointer;text-align:center;font-size:12px;min-width:0}
+.app-icon{width:65px;height:65px;margin:0 auto 8px;border-radius:17px;background:#263426;border:1px solid #61745c;display:flex;align-items:center;justify-content:center;font-size:29px;box-shadow:0 4px 10px #0008}
+.app:active .app-icon{transform:scale(.94)}
+.app-label{font-weight:bold}
+.panel{background:#1b261b;border:1px solid #40513d;border-radius:9px;padding:13px;margin:10px 0}
+button{font-family:inherit}
+.action{width:100%;padding:13px;margin:5px 0;background:#344833;color:white;border:1px solid #617d52;border-radius:6px;font-weight:bold;cursor:pointer}
+.action.primary{background:#648e32;color:#10180c}
+.action.danger{background:#632d2d}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #52634c;border-radius:5px;background:#101810;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.item{background:#1d291d;padding:13px;margin:8px 0;border-radius:6px;border-left:3px solid var(--green);overflow-wrap:anywhere}
+.item small{color:#a9b5a2}
+.back{background:none;border:0;color:var(--green);font-size:22px;cursor:pointer}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.keypad button{padding:17px;background:#293629;color:white;border:1px solid #52634c;border-radius:7px;font-size:20px}
+.chat-log{height:48vh;overflow-y:auto;background:#101810;padding:10px;border-radius:7px}
+.bubble{padding:10px 12px;margin:8px 0;border-radius:10px;max-width:85%;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.bot{background:#293629;border:1px solid #53664b}
+.user{background:#668e36;margin-left:auto;color:#10180c}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:55px;background:#090e09;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #40513d}
+.bottom button{color:var(--green);background:none;border:0;font-size:23px;cursor:pointer}
+img.gallery-img{width:100%;border-radius:7px;margin-top:8px}
 </style>
 </head>
 <body>
-<div id="phone">
-<div class="status"><span id="clock">12:00</span><span>● ● ● ▰</span></div>
-<div class="header"><div><div class="logo">iFRUIT</div><small>GRAND THEFT PHONE V5.2</small></div><div class="green">●</div></div>
-
-<main id="home" class="screen">
-<h2>Home Screen</h2>
-<p>Your phone. Your world.</p>
-<div class="home-grid">
-<button class="app" onclick="openApp('contacts')"><span class="emoji">👥</span><span>Contacts</span></button>
-<button class="app" onclick="openApp('messages')"><span class="emoji">💬</span><span>Messages</span></button>
-<button class="app" onclick="openApp('dialer')"><span class="emoji">📞</span><span>Phone</span></button>
-<button class="app" onclick="openApp('internet')"><span class="emoji">🌐</span><span>Internet</span></button>
-<button class="app" onclick="openApp('camera')"><span class="emoji">📷</span><span>Camera</span></button>
-<button class="app" onclick="openApp('gallery')"><span class="emoji">🖼️</span><span>Gallery</span></button>
-<button class="app" onclick="openApp('snap')"><span class="emoji">👻</span><span>SnapMatic</span></button>
-<button class="app" onclick="openApp('settings')"><span class="emoji">⚙️</span><span>Settings</span></button>
-<button class="app" onclick="openApp('about')"><span class="emoji">ℹ️</span><span>About</span></button>
-<button class="app" onclick="openApp('chatbots')"><span class="emoji">🤖</span><span>GTA Chat</span></button>
+<div class="phone">
+<div class="status">
+<span>● LOS SANTOS</span>
+<span id="statusTime">9:41</span>
+<span>▮▮▮ ▰</span>
 </div>
-<footer>GRAND THEFT PHONE • V5.2</footer>
-</main>
-
-<section id="contacts" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>Contacts</h2>
-<input id="contactName" placeholder="Contact name">
-<input id="contactNumber" placeholder="Phone number">
-<button class="btn" onclick="addContact()">Add Contact</button>
-<div id="contactList"></div>
-</section>
-
-<section id="messages" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>Messages</h2>
-<p>Local message simulator. Messages are not sent as real SMS.</p>
-<input id="messageName" placeholder="Recipient name">
-<textarea id="messageText" placeholder="Write a message..."></textarea>
-<button class="btn" onclick="sendMessage()">Send</button>
-<div id="messageList"></div>
-</section>
-
-<section id="dialer" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>Phone</h2>
-<input id="dialNumber" class="dial-display" placeholder="Enter number">
-<div class="dial-grid">
-<button onclick="digit('1')">1</button><button onclick="digit('2')">2</button><button onclick="digit('3')">3</button>
-<button onclick="digit('4')">4</button><button onclick="digit('5')">5</button><button onclick="digit('6')">6</button>
-<button onclick="digit('7')">7</button><button onclick="digit('8')">8</button><button onclick="digit('9')">9</button>
-<button onclick="digit('*')">*</button><button onclick="digit('0')">0</button><button onclick="digit('#')">#</button>
-</div>
-<br>
-<button class="btn" onclick="callNumber()">📞 Call</button>
-<button class="btn danger" onclick="clearDial()">Clear</button>
-</section>
-
-<section id="internet" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>Internet</h2>
-<p>Open a website in your browser.</p>
-<input id="webAddress" placeholder="https://example.com">
-<button class="btn" onclick="browse()">Go</button>
-</section>
-
-<section id="camera" class="screen hidden">
-<button class="back" onclick="stopCamera();goHome()">← Home</button>
-<h2>Camera</h2>
-<video id="cameraVideo" autoplay playsinline style="width:100%;border-radius:12px;background:#111"></video>
-<button class="btn" onclick="startCamera()">Start Camera</button>
-<button class="btn" onclick="takePhoto()">Take Photo</button>
-<p class="small">Camera access requires permission and a secure connection.</p>
-<canvas id="cameraCanvas" class="hidden"></canvas>
-</section>
-
-<section id="gallery" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>Gallery</h2>
-<div id="galleryList"></div>
-</section>
-
-<section id="settings" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>Settings</h2>
-<div class="card"><h3>Wallpaper</h3>
-<button class="btn" onclick="wallpaper('#10140e')">Green</button>
-<button class="btn secondary" onclick="wallpaper('#101827')">Blue</button>
-<button class="btn secondary" onclick="wallpaper('#211322')">Purple</button>
-<button class="btn secondary" onclick="wallpaper('#171717')">Black</button>
-</div>
-<div class="card"><h3>Contacts Backup</h3><button class="btn" onclick="exportContacts()">Export Contacts</button></div>
-<div class="card"><h3>Storage</h3><button class="btn danger" onclick="clearPhotos()">Delete All Gallery Photos</button></div>
-</section>
-
-<section id="about" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2>About</h2>
-<div class="card"><div class="logo">GRAND THEFT PHONE</div><h3>Version 5.2</h3><p>An unofficial GTA-inspired phone interface.</p><p>SnapMatic is a fictional social-network demo and is not connected to Snapchat.</p></div>
-</section>
-
-<section id="snap" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2 class="green">👻 SnapMatic</h2>
-<p>Social Network Demo</p>
-<div class="card"><h3>Your Profile</h3><div id="myProfile"></div><input id="newUsername" placeholder="Choose a username"><button class="btn" onclick="saveUsername()">Update Username</button></div>
-<div class="card"><h3>📸 Create a Post</h3><textarea id="postCaption" placeholder="What's happening?"></textarea><label class="small">Photo sharing is not enabled in the shared feed yet.</label><input id="postPhoto" type="file" accept="image/*"><button class="btn" onclick="createPost()">Publish to Shared Feed</button><p class="small">Posts are public. Publishing opens GitHub, where you must submit the post.</p></div>
-<div class="card"><h3>📰 Shared SnapMatic Feed</h3><div id="sharedStatus" class="small">Tap refresh to load posts.</div><button class="btn secondary" onclick="loadSharedPosts()">↻ Refresh Feed</button><div id="snapFeed"></div></div>
-<div class="card"><h3>👥 Friends (this device only)</h3><div id="friendsList"></div></div>
-<div class="card"><h3>💬 Direct Messages (this device only)</h3><div id="dmList"></div><input id="dmRecipient" placeholder="Username"><textarea id="dmText" placeholder="Write a message"></textarea><button class="btn" onclick="sendDM()">Send Message</button></div>
-<div class="card"><h3>🔔 Notifications</h3><div id="notifications"></div></div>
-</section>
-
-<section id="chatbots" class="screen hidden">
-<button class="back" onclick="goHome()">← Home</button>
-<h2 class="green">🤖 GTA Character Chat</h2>
-<p>Choose a character. These are scripted fan-made chatbots, not live AI or official Rockstar characters.</p>
-<div id="characterPicker" class="character-grid"></div>
-<div id="characterRoom" class="hidden">
-<button class="back" onclick="showCharacterPicker()">← All Characters</button>
-<h3 id="chatCharacterName" class="green"></h3>
-<div id="characterChatLog" class="chat-log" aria-live="polite"></div>
-<div class="chat-compose">
-<textarea id="characterMessage" placeholder="Message this character..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendCharacterMessage()}"></textarea>
-<button class="btn" onclick="sendCharacterMessage()">Send</button>
-</div>
-<button class="btn secondary" onclick="clearCharacterChat()">Clear Chat</button>
-</div>
-</section>
-
-<nav class="navbar">
-<button onclick="goHome()">🏠</button>
-<button onclick="openApp('contacts')">👥</button>
-<button onclick="openApp('messages')">💬</button>
-<button onclick="openApp('snap')">👻</button>
-<button onclick="openApp('settings')">⚙️</button>
+<div class="header"></div>
+<main class="screen" id="screen"></main>
+<nav class="bottom">
+<button onclick="goHome()">⌂</button>
+<button onclick="openApp('phone')">☎</button>
+<button onclick="openApp('messages')">✉</button>
+<button onclick="openApp('contacts')">♟</button>
 </nav>
 </div>
-
 <script>
-const $=id=>document.getElementById(id);
+const screen=document.getElementById('screen');
+const contacts=[
+{name:"Franklin Clinton",number:"555-0101"},
+{name:"Michael De Santa",number:"555-0102"},
+{name:"Trevor Philips",number:"555-0103"},
+{name:"Lester Crest",number:"555-0104"},
+{name:"Lamar Davis",number:"555-0105"},
+{name:"Wade Hebert",number:"555-0106"},
+{name:"Ron Jakowski",number:"555-0107"},
+{name:"Floyd Hebert",number:"555-0108"}
+];
+let messages=JSON.parse(localStorage.getItem("gtp_messages")||"[]");
+let photos=JSON.parse(localStorage.getItem("gtp_photos")||"[]");
+let chats=JSON.parse(localStorage.getItem("gtp_chats")||"{}");
+let dial="";
+let activeCharacter="";
 
-function getData(key,fallback){
-try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}
-catch(e){return fallback}
+function save(){
+localStorage.setItem("gtp_messages",JSON.stringify(messages));
+localStorage.setItem("gtp_photos",JSON.stringify(photos));
+localStorage.setItem("gtp_chats",JSON.stringify(chats));
 }
-
-function saveData(key,value){
-try{localStorage.setItem(key,JSON.stringify(value));return true}
-catch(e){alert('Storage is full. Try removing saved photos.');return false}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-let contacts=getData('gtc_contacts',[]);
-let messages=getData('gtp_messages',[]);
-let photos=getData('gtp_photos',[]);
-let posts=getData('gtp_posts',[
-{id:1,user:'Franklin',caption:'Welcome to SnapMatic!',likes:2,image:'',reports:0},
-{id:2,user:'Lamar',caption:'Just checking out this new app.',likes:1,image:'',reports:0},
-{id:3,user:'Michael',caption:'What a day in Los Santos.',likes:4,image:'',reports:0}
-]);
-
-let sharedPosts=[];
-let dms=getData('gtp_dms',[]);
-let friends=getData('gtp_friends',['Franklin','Lamar','Michael']);
-let notifications=getData('gtp_notifications',['Welcome to SnapMatic!']);
-let blocked=getData('gtp_blocked',[]);
-let username=localStorage.getItem('gtp_username')||'Player';
-
-const FEED_URL='./data/posts.json';
-
-function openApp(name){
-document.querySelectorAll('main.screen,section.screen').forEach(el=>el.classList.add('hidden'));
-$(name).classList.remove('hidden');
-if(name==='contacts')renderContacts();
-if(name==='messages')renderMessages();
-if(name==='gallery')renderGallery();
-if(name==='snap'){renderSnap();loadSharedPosts()}
-if(name==='chatbots')showCharacterPicker();
-if(name==='camera')startCamera();
-}
-
 function goHome(){
-stopCamera();
-document.querySelectorAll('main.screen,section.screen').forEach(el=>el.classList.add('hidden'));
-$('home').classList.remove('hidden');
+screen.innerHTML=`
+<div class="clock" id="clock">9:41</div>
+<div class="date">LOS SANTOS • SAN ANDREAS</div>
+<div class="section-title">APPLICATIONS</div>
+<div class="grid">
+${app("☎","Phone","phone")}
+${app("♟","Contacts","contacts")}
+${app("✉","Messages","messages")}
+${app("◎","Camera","camera")}
+${app("▧","Gallery","gallery")}
+${app("🌐","Internet","internet")}
+${app("▣","Snapmatic","snapmatic")}
+${app("🎮","GTA Chat","chat")}
+${app("⚙","Settings","settings")}
+${app("ⓘ","About","about")}
+</div>`;
+updateClock();
 }
-
-function digit(n){$('dialNumber').value+=n}
-function clearDial(){$('dialNumber').value=''}
-function callNumber(){const n=$('dialNumber').value.trim();if(n)location.href='tel:'+n}
-
-function browse(){
-let u=$('webAddress').value.trim();
-if(!u)return;
-if(!/^https?:\/\//i.test(u))u='https://'+u;
-window.open(u,'_blank','noopener');
+function app(icon,name,id){
+return `<button class="app" onclick="openApp('${id}')"><div class="app-icon">${icon}</div><div class="app-label">${name}</div></button>`;
 }
+function updateClock(){
+const now=new Date();
+const time=now.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const clock=document.getElementById("clock");
+const status=document.getElementById("statusTime");
+if(clock)clock.textContent=time;
+if(status)status.textContent=time;
+}
+setInterval(updateClock,1000);
 
+function heading(name){
+return `<button class="back" onclick="goHome()">←</button><h2 style="margin:8px 0;color:var(--green)">${name}</h2>`;
+}
+function openApp(name){
+switch(name){
+case "phone":phoneApp();break;
+case "contacts":contactsApp();break;
+case "messages":messagesApp();break;
+case "camera":cameraApp();break;
+case "gallery":galleryApp();break;
+case "internet":internetApp();break;
+case "snapmatic":snapmaticApp();break;
+case "chat":chatApp();break;
+case "settings":settingsApp();break;
+case "about":aboutApp();break;
+}
+}
+function phoneApp(){
+screen.innerHTML=heading("PHONE")+`
+<div class="panel">
+<input id="dialDisplay" placeholder="Enter phone number" value="${escapeHTML(dial)}" readonly>
+<div class="keypad">${["1","2","3","4","5","6","7","8","9","*","0","#"].map(n=>`<button onclick="pressNumber('${n}')">${n}</button>`).join("")}</div>
+<button class="action primary" onclick="callNumber()">☎ CALL</button>
+<button class="action" onclick="dial='';phoneApp()">CLEAR</button>
+</div>`;
+}
+function pressNumber(n){
+dial+=n;
+const el=document.getElementById("dialDisplay");
+if(el)el.value=dial;
+}
+function callNumber(){
+if(!dial){alert("Enter a number first.");return}
+alert("Calling "+dial+"… (Calls are simulated.)");
+}
+function contactsApp(){
+screen.innerHTML=heading("CONTACTS")+`
+<input id="contactSearch" placeholder="Search contacts..." oninput="filterContacts()">
+<div id="contactList"></div>
+<button class="action primary" onclick="addContact()">＋ ADD CONTACT</button>`;
+filterContacts();
+}
+function filterContacts(){
+const q=(document.getElementById("contactSearch")?.value||"").toLowerCase();
+const list=document.getElementById("contactList");
+if(!list)return;
+list.innerHTML=contacts.filter(c=>c.name.toLowerCase().includes(q)||c.number.includes(q)).map(c=>
+`<div class="item"><b>${escapeHTML(c.name)}</b><br><small>${escapeHTML(c.number)}</small><button class="action" onclick="messageContact('${escapeHTML(c.name)}')">MESSAGE</button></div>`
+).join("")||"<p>No contacts found.</p>";
+}
 function addContact(){
-const name=$('contactName').value.trim();
-const number=$('contactNumber').value.trim();
-if(!name||!number)return alert('Enter a name and number.');
-contacts.push({name,number});
-saveData('gtc_contacts',contacts);
-$('contactName').value='';
-$('contactNumber').value='';
-renderContacts();
+const name=prompt("Contact name:");
+if(!name)return;
+const number=prompt("Phone number:");
+if(!number)return;
+contacts.push({name,number});contactsApp();
 }
-
-function renderContacts(){
-$('contactList').innerHTML=contacts.map((c,i)=>`<div class="contact"><span><b>${escapeHTML(c.name)}</b><br><small>${escapeHTML(c.number)}</small></span><button class="btn danger" onclick="deleteContact(${i})">Delete</button></div>`).join('')||'<p>No contacts yet.</p>';
+function messageContact(name){
+messagesApp();
+document.getElementById("recipient").value=name;
 }
-
-function deleteContact(i){
-contacts.splice(i,1);
-saveData('gtc_contacts',contacts);
-renderContacts();
-}
-
-function sendMessage(){
-const name=$('messageName').value.trim();
-const text=$('messageText').value.trim();
-if(!name||!text)return alert('Enter a recipient and message.');
-messages.unshift({name,text,date:new Date().toLocaleString()});
-saveData('gtp_messages',messages);
-$('messageText').value='';
+function messagesApp(){
+screen.innerHTML=heading("MESSAGES")+`
+<div class="panel">
+<input id="recipient" placeholder="Recipient name">
+<textarea id="messageText" placeholder="Write a message..."></textarea>
+<button class="action primary" onclick="sendMessage()">SEND MESSAGE</button>
+</div>
+<div class="section-title">CONVERSATIONS</div>
+<div id="messageList"></div>`;
 renderMessages();
 }
-
+function sendMessage(){
+const recipient=document.getElementById("recipient").value.trim();
+const text=document.getElementById("messageText").value.trim();
+if(!recipient||!text){alert("Enter a recipient and message.");return}
+messages.push({recipient,text,date:new Date().toLocaleString()});
+save();messagesApp();
+}
 function renderMessages(){
-$('messageList').innerHTML=messages.map(m=>`<div class="card"><b>${escapeHTML(m.name)}</b><p>${escapeHTML(m.text)}</p><small>${escapeHTML(m.date||'')}</small></div>`).join('')||'<p>No messages yet.</p>';
+const list=document.getElementById("messageList");
+if(!list)return;
+list.innerHTML=messages.slice().reverse().map(m=>`<div class="item"><b>${escapeHTML(m.recipient)}</b><p>${escapeHTML(m.text)}</p><small>${escapeHTML(m.date)}</small></div>`).join("")||"<p>No messages yet.</p>";
 }
-
-async function startCamera(){
-try{
-const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-$('cameraVideo').srcObject=stream;
-}catch(e){alert('Camera permission was not granted or the camera is unavailable.')}
+function cameraApp(){
+screen.innerHTML=heading("CAMERA")+`
+<div class="panel">
+<p>Take a photo using your device camera.</p>
+<input id="photoInput" type="file" accept="image/*" capture="environment">
+<button class="action primary" onclick="savePhoto()">SAVE PHOTO TO GALLERY</button>
+</div>`;
 }
-
-function stopCamera(){
-const v=$('cameraVideo');
-if(v.srcObject)v.srcObject.getTracks().forEach(t=>t.stop());
-v.srcObject=null;
+function savePhoto(){
+const file=document.getElementById("photoInput").files[0];
+if(!file){alert("Choose or take a photo first.");return}
+const reader=new FileReader();
+reader.onload=()=>{
+photos.push({src:reader.result,name:file.name});
+save();alert("Photo saved to your gallery!");
+};
+reader.readAsDataURL(file);
 }
-
-function takePhoto(){
-const v=$('cameraVideo');
-if(!v.videoWidth)return alert('Start the camera first.');
-const c=$('cameraCanvas');
-c.width=v.videoWidth;
-c.height=v.videoHeight;
-c.getContext('2d').drawImage(v,0,0);
-try{
-photos.unshift(c.toDataURL('image/jpeg',.65));
-if(saveData('gtp_photos',photos))alert('Photo saved to Gallery!');
-}catch(e){alert('Could not save the photo.')}
+function galleryApp(){
+screen.innerHTML=heading("GALLERY")+`<div class="section-title">MY PHOTOS</div><div id="photoList"></div>`;
+const list=document.getElementById("photoList");
+if(!photos.length){list.innerHTML="<p>Your gallery is empty.</p>";return}
+list.innerHTML=photos.map((p,i)=>`<div class="item"><b>${escapeHTML(p.name)}</b><img class="gallery-img" src="${p.src}" alt="Saved photo"><button class="action danger" onclick="deletePhoto(${i})">DELETE PHOTO</button></div>`).join("");
 }
-
-function renderGallery(){
-$('galleryList').innerHTML=photos.map((p,i)=>`<div class="card"><img class="post-image" src="${p}" alt="Saved photo"><button class="btn danger" onclick="deletePhoto(${i})">Delete</button></div>`).join('')||'<p>Your gallery is empty.</p>';
-}
-
 function deletePhoto(i){
-photos.splice(i,1);
-saveData('gtp_photos',photos);
-renderGallery();
+if(!confirm("Delete this photo?"))return;
+photos.splice(i,1);save();galleryApp();
 }
-
-function clearPhotos(){
-if(confirm('Delete all gallery photos?')){
-photos=[];
-saveData('gtp_photos',photos);
-renderGallery();
-alert('Gallery cleared.');
+function internetApp(){
+screen.innerHTML=heading("INTERNET")+`
+<div class="panel"><p style="color:var(--green)">LOS SANTOS WEB BROWSER</p>
+<input id="webAddress" placeholder="Enter a website address">
+<button class="action primary" onclick="browse()">GO</button>
+<p><small>External websites open in your browser.</small></p></div>`;
 }
-}
-
-function wallpaper(color){
-$('phone').style.background=color;
-localStorage.setItem('gtp_wallpaper',color);
-}
-
-function exportContacts(){
-const blob=new Blob([JSON.stringify(contacts,null,2)],{type:'application/json'});
-const a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='grand-theft-contacts.json';
-a.click();
-URL.revokeObjectURL(a.href);
-}
-
-function escapeHTML(v){
-return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function escapeJS(v){
-return String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'&lt;');
-}
-
-function saveUsername(){
-const n=$('newUsername').value.trim().replace(/^@/,'');
-if(!/^[a-zA-Z0-9_]{3,20}$/.test(n))return alert('Use 3–20 letters, numbers, or underscores.');
-username=n;
-localStorage.setItem('gtp_username',username);
-notifications.unshift('Your username was updated.');
-saveData('gtp_notifications',notifications);
-renderSnap();
-}
-
-function createPost(){
-const caption=$('postCaption').value.trim();
-const file=$('postPhoto').files[0];
-if(!caption)return alert('Write a caption first.');
-if(file)return alert('Photo sharing is not enabled yet. Remove the photo and publish a text post.');
-const title='[SnapMatic] @'+username;
-const body=caption+'\n\nPosted from Grand Theft Contacts.';
-const url='https://github.com/vancedakota54-gif/Grand-Theft-Contacts/issues/new?'+new URLSearchParams({title,body}).toString();
-alert('This post will be public. Submit the GitHub issue to publish it to the shared feed.');
-location.href=url;
-}
-
-async function loadSharedPosts(){
-const status=$('sharedStatus');
-if(status)status.textContent='Loading shared posts…';
+function browse(){
+let url=document.getElementById("webAddress").value.trim();
+if(!url){alert("Enter a website.");return}
+if(!/^https?:\/\//i.test(url))url="https://"+url;
 try{
-const response=await fetch(FEED_URL+'?t='+Date.now(),{cache:'no-store'});
-if(!response.ok)throw new Error('HTTP '+response.status);
-const data=await response.json();
-sharedPosts=Array.isArray(data.posts)?data.posts:[];
-if(status)status.textContent='🌐 '+sharedPosts.length+' shared post(s) loaded.';
-renderSnap();
-}catch(e){
-if(status)status.textContent='Could not load the shared feed. Check that data/posts.json is published, then refresh.';
+const u=new URL(url);
+if(!["http:","https:"].includes(u.protocol))throw Error();
+window.open(u.href,"_blank","noopener");
+}catch(e){alert("Invalid website address.");}
 }
+function snapmaticApp(){
+screen.innerHTML=heading("SNAPMATIC")+`
+<div class="panel"><p>Share a local Snapmatic post.</p>
+<textarea id="snapCaption" placeholder="What's happening in Los Santos?"></textarea>
+<button class="action primary" onclick="postSnap()">POST</button></div>
+<div id="snapFeed"></div>`;
+const posts=JSON.parse(localStorage.getItem("gtp_snap_posts")||"[]");
+document.getElementById("snapFeed").innerHTML=posts.slice().reverse().map(p=>`<div class="item"><b>${escapeHTML(p.user)}</b><p>${escapeHTML(p.caption)}</p><small>${escapeHTML(p.date)}</small></div>`).join("")||"<p>No posts yet.</p>";
 }
-
-function likePost(id){
-const p=posts.find(x=>x.id===id);
-if(!p)return;
-p.likes++;
-saveData('gtp_posts',posts);
-renderSnap();
+function postSnap(){
+const caption=document.getElementById("snapCaption").value.trim();
+if(!caption){alert("Write something first.");return}
+const posts=JSON.parse(localStorage.getItem("gtp_snap_posts")||"[]");
+posts.push({user:"Franklin",caption,date:new Date().toLocaleString()});
+localStorage.setItem("gtp_snap_posts",JSON.stringify(posts));
+snapmaticApp();
 }
-
-function addFriend(name){
-if(name===username)return;
-if(!friends.includes(name)){
-friends.push(name);
-saveData('gtp_friends',friends);
-notifications.unshift('You added '+name+' as a friend.');
-saveData('gtp_notifications',notifications);
-renderSnap();
+function settingsApp(){
+screen.innerHTML=heading("SETTINGS")+`
+<div class="item"><b>Wallpaper</b><p>Franklin's green theme</p></div>
+<div class="item"><b>Device</b><p>Grand Theft Phone</p></div>
+<button class="action" onclick="if(confirm('Clear saved messages?')){messages=[];save();alert('Messages cleared.')}">CLEAR MESSAGES</button>
+<button class="action danger" onclick="if(confirm('Clear all local app data?')){localStorage.clear();location.reload()}">RESET PHONE</button>`;
 }
-}
-
-function sendDM(){
-const to=$('dmRecipient').value.trim().replace(/^@/,'');
-const text=$('dmText').value.trim();
-if(!to||!text)return alert('Enter a username and message.');
-if(blocked.includes(to))return alert('This user is blocked.');
-dms.unshift({from:username,to,text,date:new Date().toLocaleString()});
-saveData('gtp_dms',dms);
-notifications.unshift('Message saved on this device for @'+to+'.');
-saveData('gtp_notifications',notifications);
-$('dmText').value='';
-renderSnap();
+function aboutApp(){
+screen.innerHTML=heading("ABOUT")+`
+<div class="panel"><h3>GRAND THEFT PHONE</h3><p>A fan-made GTA-inspired phone interface.</p><p>Version 6.1</p><small>Not affiliated with Rockstar Games.</small></div>`;
 }
 
-function reportPost(id){
-const p=posts.find(x=>x.id===id);
-if(!p)return;
-if(confirm('Report this local demo post?')){
-p.reports=(p.reports||0)+1;
-saveData('gtp_posts',posts);
-notifications.unshift('Post flagged in this device-only demo.');
-saveData('gtp_notifications',notifications);
-renderSnap();
+const characters={
+franklin:{name:"Franklin",greeting:"What's up? Franklin here. What's going on?",replies:["Man, Los Santos never slows down.","You know how it is. Just handling business.","Lamar always has something going on.","I'm trying to keep things under control.","What do you need?"]},
+michael:{name:"Michael",greeting:"Michael De Santa. What do you want?",replies:["I've got enough problems already.","Sometimes I miss the old days. Sometimes.","Franklin's a good kid. Mostly.","I need a vacation from my vacation.","Let's keep this conversation civilized."]},
+trevor:{name:"Trevor",greeting:"TREVOR! Who's this?",replies:["WHAT?! Speak up!","Los Santos is full of weirdos.","Michael! That guy drives me crazy.","I have absolutely no idea what you're talking about!","This conversation is getting interesting."]},
+lester:{name:"Lester",greeting:"Lester here. Make it quick.",replies:["I've been looking into something interesting.","Planning is everything. Remember that.","I already know more than you think.","Technology is a beautiful thing.","Give me a minute. I'm working on something."]},
+wade:{name:"Wade",greeting:"Hey! It's Wade!",replies:["I saw something weird today.","Trevor said I should call him back.","I don't really understand what's happening.","Is everybody in Los Santos this crazy?","Oh, okay. Cool."]},
+ron:{name:"Ron",greeting:"Ron here. Are you somewhere private?",replies:["I think somebody's watching us.","You can't trust everything you hear.","I've been researching some suspicious activity.","Trevor has been acting strange.","Stay alert!"]},
+floyd:{name:"Floyd",greeting:"Oh, hello. It's Floyd.",replies:["I really don't want any trouble.","Trevor is quite a character.","I was just trying to have a quiet day.","Please don't involve me in anything."]},
+online:{name:"GTA Online Protagonist",greeting:"...",replies:["Your character gives you a silent look.","They check their phone.","They shrug.","They send a thumbs-up.","They nod and put their phone away."]}
+};
+function chatApp(){
+screen.innerHTML=heading("GTA CHARACTER CHAT")+`
+<p>Select someone to message.</p><div class="grid">
+${Object.keys(characters).map(k=>`<button class="app" onclick="openCharacter('${k}')"><div class="app-icon">${({franklin:"🟢",michael:"🔵",trevor:"🔴",lester:"💻",wade:"📱",ron:"📡",floyd:"🏠",online:"🎮"})[k]}</div><div class="app-label">${characters[k].name}</div></button>`).join("")}
+</div>`;
 }
+function openCharacter(key){
+activeCharacter=key;
+if(!chats[key])chats[key]=[{from:"bot",text:characters[key].greeting}];
+renderChat();
 }
-
-function blockUser(name){
-if(name===username)return;
-if(confirm('Block @'+name+' on this device?')){
-if(!blocked.includes(name))blocked.push(name);
-friends=friends.filter(f=>f!==name);
-saveData('gtp_blocked',blocked);
-saveData('gtp_friends',friends);
-renderSnap();
+function renderChat(){
+const c=characters[activeCharacter];
+screen.innerHTML=heading(c.name.toUpperCase())+`
+<div class="chat-log" id="chatLog">${chats[activeCharacter].map(m=>`<div class="bubble ${m.from==="user"?"user":"bot"}">${escapeHTML(m.text)}</div>`).join("")}</div>
+<input id="chatInput" placeholder="Message ${c.name}..." onkeydown="if(event.key==='Enter')sendChat()">
+<button class="action primary" onclick="sendChat()">SEND</button>
+<button class="action" onclick="chatApp()">BACK TO CHARACTERS</button>
+<button class="action danger" onclick="clearChat()">CLEAR CHAT</button>`;
+const log=document.getElementById("chatLog");log.scrollTop=log.scrollHeight;
 }
+function sendChat(){
+const input=document.getElementById("chatInput");
+const text=input.value.trim();if(!text)return;
+chats[activeCharacter].push({from:"user",text});
+const replies=characters[activeCharacter].replies;
+const reply=replies[Math.floor(Math.random()*replies.length)];
+chats[activeCharacter].push({from:"bot",text:reply});
+save();renderChat();
 }
-
-function renderSnap(){
-if(!$('snapFeed'))return;
-$('myProfile').innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div class="p
+function clearChat(){
+if(!confirm("Clear this conversation?"))return;
+chats[activeCharacter]=[{from:"bot",text:characters[activeCharacter].greeting}];
+save();renderChat();
+}
+goHome();
+</script>
+</body>
+</html>
